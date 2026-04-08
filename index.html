@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WSB – Warszawska Szkoła Barberingu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --black:#111010;
+  --black2:#1E1C1C;
+  --gray:#4A4747;
+  --gray-l:#9A9696;
+  --rule:#D6D2CE;
+  --bg:#FAFAF8;
+  --bg2:#F3F1EE;
+  --accent:#0274be;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--black);font-family:'DM Sans',sans-serif;font-weight:300;line-height:1.7;overflow-x:hidden}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:var(--bg);border-bottom:1px solid var(--rule);display:flex;align-items:center;justify-content:space-between;padding:0 3rem;height:64px;transition:box-shadow .3s}
+nav.sh{box-shadow:0 2px 20px rgba(0,0,0,.06)}
+.nlogo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.nlogo img{width:38px;height:38px;border-radius:50%}
+.nwm{font-family:'Bebas Neue',sans-serif;font-size:17px;letter-spacing:.12em;color:var(--black);line-height:1}
+.nwm small{display:block;font-family:'DM Sans',sans-serif;font-size:8px;font-weight:400;letter-spacing:.22em;text-transform:uppercase;color:var(--gray-l);margin-top:1px}
+.nlinks{display:flex;gap:2rem;list-style:none}
+.nlinks a{font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--gray);text-decoration:none;transition:color .2s}
+.nlinks a:hover{color:var(--black)}
+.ncta{font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--bg);background:var(--black);border:none;cursor:pointer;padding:.55rem 1.5rem;border-radius:1px;text-decoration:none;transition:background .2s}
+.ncta:hover{background:var(--black2)}
+
+/* HERO */
+#hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;padding-top:64px}
+.hleft{padding:6rem 4rem 4rem 3rem;display:flex;flex-direction:column;justify-content:center;border-right:1px solid var(--rule);position:relative;overflow:hidden}
+.hdeco{position:absolute;bottom:-100px;left:-100px;width:360px;height:360px;border-radius:50%;border:1px solid var(--rule);pointer-events:none}
+.hdeco::after{content:'';position:absolute;inset:22px;border-radius:50%;border:1px solid var(--rule)}
+.heyebrow{font-size:9px;font-weight:500;letter-spacing:.28em;text-transform:uppercase;color:var(--gray-l);margin-bottom:2rem;display:flex;align-items:center;gap:.75rem}
+.heyebrow::before{content:'';width:22px;height:1px;background:var(--rule);display:block}
+.hh1{font-family:'Bebas Neue',sans-serif;font-size:clamp(4rem,7vw,7.5rem);line-height:.92;letter-spacing:.02em;color:var(--black);margin-bottom:2rem}
+.hh1 span{color:var(--accent)}
+.hdesc{font-size:.95rem;color:var(--gray);line-height:1.85;max-width:380px;margin-bottom:2.5rem}
+.hbtns{display:flex;gap:.75rem;flex-wrap:wrap}
+.btn-b{font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:var(--bg);background:var(--black);padding:.8rem 2rem;border-radius:1px;transition:background .2s}
+.btn-b:hover{background:var(--black2)}
+.btn-o{font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:var(--black);background:transparent;border:1px solid var(--rule);padding:.8rem 2rem;border-radius:1px;transition:border-color .2s}
+.btn-o:hover{border-color:var(--black)}
+.hright{position:relative;overflow:hidden;background:var(--bg2)}
+.hright img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(15%)}
+.hbadge{position:absolute;bottom:2.5rem;left:2.5rem;width:108px;height:108px;background:var(--bg);border:1px solid var(--rule);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;text-align:center}
+.hbadge::before{content:'';position:absolute;inset:8px;border-radius:50%;border:1px solid var(--rule)}
+.hbadge-n{font-family:'Bebas Neue',sans-serif;font-size:1.9rem;line-height:1;color:var(--black);position:relative}
+.hbadge-t{font-size:7px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--gray-l);position:relative}
+
+/* STATS */
+#stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.sc{padding:2.5rem 2rem;text-align:center;border-right:1px solid var(--rule)}
+.sc:last-child{border-right:none}
+.sn{font-family:'Bebas Neue',sans-serif;font-size:3.2rem;line-height:1;color:var(--black);letter-spacing:.03em}
+.sl{font-size:9px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--gray-l);margin-top:.4rem}
+
+/* SECTIONS */
+section{padding:6rem 3rem}
+.si{max-width:1120px;margin:0 auto}
+.stag{font-size:9px;font-weight:500;letter-spacing:.28em;text-transform:uppercase;color:var(--gray-l);margin-bottom:1rem;display:flex;align-items:center;gap:.75rem}
+.stag::before{content:'';width:20px;height:1px;background:var(--rule);display:block}
+.sti{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.4rem,4vw,3.8rem);line-height:.95;letter-spacing:.03em;color:var(--black)}
+.sti em{font-style:italic;font-family:'Playfair Display',serif;color:var(--accent);font-size:.82em}
+
+/* O NAS */
+#onas{background:var(--bg)}
+.og{display:grid;grid-template-columns:1fr 1fr;gap:5.5rem;align-items:center}
+.ot p{font-size:.93rem;color:var(--gray);line-height:1.87;margin-bottom:1.15rem}
+.oimg{position:relative;height:500px}
+.oimg-m{position:absolute;inset:0 50px 60px 0;object-fit:cover;border-radius:1px;filter:grayscale(10%)}
+.oimg-a{position:absolute;bottom:0;right:0;width:200px;height:240px;object-fit:cover;border-radius:1px;border:4px solid var(--bg);filter:grayscale(5%)}
+.oimg-badge{position:absolute;top:-18px;left:-18px;width:78px;height:78px;border-radius:50%;background:var(--bg2);border:1px solid var(--rule);display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:1.4rem;line-height:1;color:var(--black)}
+.oimg-badge::before{content:'';position:absolute;inset:6px;border-radius:50%;border:1px solid var(--rule)}
+.oimg-badge span{position:relative;font-size:7px;font-family:'DM Sans',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--gray-l)}
+
+/* DIVIDER */
+.div-orn{display:flex;align-items:center;gap:1rem;padding:0 3rem}
+.div-orn::before,.div-orn::after{content:'';flex:1;height:1px;background:var(--rule)}
+.div-orn-c{width:26px;height:26px;border-radius:50%;border:1px solid var(--rule);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.div-orn-d{width:5px;height:5px;border-radius:50%;background:var(--rule)}
+
+/* KURSY */
+#kursy{background:var(--bg2);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.kh{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:3rem;gap:1rem;flex-wrap:wrap}
+.kg{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule)}
+.kc{background:var(--bg);padding:2rem 1.75rem;display:flex;flex-direction:column;transition:background .25s;cursor:default}
+.kc:hover{background:#EFEDE9}
+.klv{font-size:8px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:var(--gray-l);margin-bottom:1rem;display:flex;align-items:center;gap:6px}
+.klv::before{content:'';width:14px;height:1px;background:var(--rule);display:block}
+.kn{font-family:'Bebas Neue',sans-serif;font-size:1.55rem;letter-spacing:.03em;line-height:1;color:var(--black);margin-bottom:.75rem}
+.kd{font-size:.82rem;color:var(--gray);line-height:1.75;flex:1;margin-bottom:1.5rem}
+.kb{display:flex;align-items:flex-end;justify-content:space-between;padding-top:1rem;border-top:1px solid var(--rule)}
+.kp{font-family:'Bebas Neue',sans-serif;font-size:1.55rem;letter-spacing:.02em;color:var(--black)}
+.kp small{display:block;font-family:'DM Sans',sans-serif;font-size:8px;letter-spacing:.1em;text-transform:uppercase;color:var(--gray-l);font-weight:400;margin-bottom:2px}
+.km{font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--gray-l);text-align:right}
+
+/* GALERIA */
+#galeria{padding:6rem 0;background:var(--bg)}
+.gh{padding:0 3rem;margin-bottom:2.5rem}
+.gscroll{display:flex;gap:8px;overflow-x:auto;padding:0 3rem;scrollbar-width:none;cursor:grab}
+.gscroll::-webkit-scrollbar{display:none}
+.gi{flex-shrink:0;overflow:hidden;border-radius:1px;border:1px solid var(--rule)}
+.gi:nth-child(odd){width:290px;height:380px}
+.gi:nth-child(even){width:240px;height:300px;margin-top:40px}
+.gi img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(20%);transition:filter .5s,transform .5s}
+.gi:hover img{filter:grayscale(0%);transform:scale(1.04)}
+
+/* TRENERZY */
+#trenerzy{background:var(--bg2);border-top:1px solid var(--rule)}
+.tg{display:grid;grid-template-columns:repeat(4,1fr);gap:1.25rem;margin-top:3rem}
+.tc{position:relative;overflow:hidden;border-radius:1px;border:1px solid var(--rule)}
+.tc img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;filter:grayscale(25%);transition:filter .4s,transform .5s}
+.tc:hover img{filter:grayscale(0%);transform:scale(1.04)}
+.ti{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(to top,rgba(250,250,248,.97) 0%,rgba(250,250,248,0) 100%);padding:2rem 1rem 1rem}
+.tn{font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:.08em;color:var(--black)}
+.tr{font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--gray-l)}
+
+/* KONTAKT */
+#kontakt{background:var(--black);color:var(--bg);text-align:center;position:relative;overflow:hidden}
+#kontakt::before{content:'';position:absolute;width:600px;height:600px;border-radius:50%;top:50%;left:50%;transform:translate(-50%,-50%);border:1px solid rgba(255,255,255,.05);pointer-events:none}
+#kontakt::after{content:'';position:absolute;width:950px;height:950px;border-radius:50%;top:50%;left:50%;transform:translate(-50%,-50%);border:1px solid rgba(255,255,255,.03);pointer-events:none}
+.ke{font-size:9px;font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:1.5rem;position:relative}
+.kt{font-family:'Bebas Neue',sans-serif;font-size:clamp(3rem,6vw,6rem);line-height:.95;color:#fff;position:relative;margin-bottom:.75rem}
+.kt em{font-family:'Playfair Display',serif;font-style:italic;color:rgba(255,255,255,.45)}
+.ks{font-size:.9rem;color:rgba(255,255,255,.38);margin-bottom:3rem;position:relative}
+.ctts{display:flex;gap:3rem;justify-content:center;flex-wrap:wrap;margin-bottom:3rem;position:relative}
+.ctt{display:flex;flex-direction:column;gap:4px;text-decoration:none}
+.ctt small{font-size:8px;letter-spacing:.25em;text-transform:uppercase;color:rgba(255,255,255,.3)}
+.ctt span{font-family:'Bebas Neue',sans-serif;font-size:1.1rem;letter-spacing:.06em;color:#fff}
+.ctg{display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap;position:relative}
+.btn-w{font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:var(--black);background:#fff;padding:.8rem 2rem;border-radius:1px;transition:background .2s}
+.btn-w:hover{background:var(--bg2)}
+.btn-gw{font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:#fff;background:transparent;border:1px solid rgba(255,255,255,.2);padding:.8rem 2rem;border-radius:1px;transition:border-color .2s}
+.btn-gw:hover{border-color:rgba(255,255,255,.5)}
+
+/* FOOTER */
+footer{background:var(--black);border-top:1px solid rgba(255,255,255,.06);padding:1.5rem 3rem;display:flex;align-items:center;justify-content:space-between}
+.fl{font-family:'Bebas Neue',sans-serif;font-size:13px;letter-spacing:.1em;color:rgba(255,255,255,.22)}
+.fr{display:flex;gap:1.5rem}
+.fr a{font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.22);text-decoration:none;transition:color .2s}
+.fr a:hover{color:rgba(255,255,255,.6)}
+
+/* REVEAL */
+.rev{opacity:0;transform:translateY(22px);transition:opacity .65s ease,transform .65s ease}
+.rev.up{opacity:1;transform:none}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  nav{padding:0 1.5rem}
+  .nlinks{display:none}
+  #hero{grid-template-columns:1fr}
+  .hright{display:none}
+  .hleft{padding:5rem 1.5rem 3rem}
+  #stats{grid-template-columns:repeat(2,1fr)}
+  .sc:nth-child(2){border-right:none}
+  section{padding:4rem 1.5rem}
+  .og{grid-template-columns:1fr}
+  .oimg{height:280px}
+  .kg{grid-template-columns:1fr}
+  .gh,.gscroll{padding-left:1.5rem;padding-right:1.5rem}
+  .tg{grid-template-columns:repeat(2,1fr)}
+  footer{flex-direction:column;gap:1rem;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <a href="https://szkolabarberska.pl" target="_blank" class="nlogo">
+    <img src="https://szkolabarberska.pl/wp-content/uploads/2024/06/cropped-Niestandardowe-wymiary-500x500-px-3-Photoroom-80x80.png" alt="WSB">
+    <div class="nwm">WSB Akademia<small>Warszawska Szkoła Barberingu</small></div>
+  </a>
+  <ul class="nlinks">
+    <li><a href="#onas">O nas</a></li>
+    <li><a href="#kursy">Kursy</a></li>
+    <li><a href="#galeria">Galeria</a></li>
+    <li><a href="#trenerzy">Trenerzy</a></li>
+    <li><a href="#kontakt">Kontakt</a></li>
+  </ul>
+  <a href="https://szkolabarberska.pl" target="_blank" class="ncta">Strona główna</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hleft">
+    <div class="heyebrow">Największa akademia barberska w Polsce</div>
+    <h1 class="hh1">SZKOŁA<br>BARBER<span>INGU</span></h1>
+    <p class="hdesc">Od zera do zawodu barbera. Miesiąc intensywnej praktyki, 46 żywych modeli i kadra, która żyje barberingiem — wszystko w sercu Warszawy.</p>
+    <div class="hbtns">
+      <a href="https://szkolabarberska.pl/od-zera-do-barbera/" target="_blank" class="btn-b">Sprawdź kursy</a>
+      <a href="#onas" class="btn-o">Dowiedz się więcej</a>
+    </div>
+    <div class="hdeco"></div>
+  </div>
+  <div class="hright">
+    <img src="https://szkolabarberska.pl/wp-content/uploads/2024/06/Od-zera-do-Barbera-05-09-2023-053-scaled.jpg" alt="Zajęcia WSB">
+    <div class="hbadge">
+      <div class="hbadge-n">WSB</div>
+      <span class="hbadge-t">Akademia</span>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div id="stats">
+  <div class="sc rev"><div class="sn">46</div><div class="sl">modeli na kursancie</div></div>
+  <div class="sc rev"><div class="sn">8</div><div class="sl">trenerów-praktyków</div></div>
+  <div class="sc rev"><div class="sn">331</div><div class="sl">opinii Google</div></div>
+  <div class="sc rev"><div class="sn">7</div><div class="sl">kursów w ofercie</div></div>
+</div>
+
+<!-- O NAS -->
+<section id="onas">
+  <div class="si">
+    <div class="og">
+      <div class="ot rev">
+        <span class="stag">O nas</span>
+        <h2 class="sti">ROBIMY<br>BARBERÓW<br><em>z pasją</em></h2>
+        <div style="width:30px;height:1px;background:var(--rule);margin:1.5rem 0"></div>
+        <p>Jesteśmy największą akademią barberską w Polsce. Szkolimy osoby od absolutnych podstaw, jak i doszkalamy barberów — niezależnie od poziomu zaawansowania.</p>
+        <p>Na życiach naszych kursantów pozostawiamy nieodwracalne zmiany. Cała siła leży w genialnych ludziach — zarówno w naszej ekipie WSB, jak i w Was, kursantach.</p>
+        <p>Najodważniejsi absolwenci od razu otwierali własne salony i budowali własną markę osobistą barbera.</p>
+        <a href="https://szkolabarberska.pl/o-nas/" target="_blank" class="btn-b" style="display:inline-block;margin-top:1.75rem">Poznaj nas</a>
+      </div>
+      <div class="oimg rev">
+        <img class="oimg-m" src="https://szkolabarberska.pl/wp-content/uploads/2024/06/Od-zera-do-Barbera-05-09-2023-032-scaled.jpg" alt="WSB praktyka">
+        <img class="oimg-a" src="https://szkolabarberska.pl/wp-content/uploads/2024/06/Od-zera-do-Barbera-05-09-2023-021-scaled.jpg" alt="Model">
+        <div class="oimg-badge">WSB<span>Warszawa</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="div-orn"><div class="div-orn-c"><div class="div-orn-d"></div></div></div>
+
+<!-- KURSY -->
+<section id="kursy">
+  <div class="si">
+    <div class="kh rev">
+      <div>
+        <span class="stag">Oferta szkoleniowa</span>
+        <h2 class="sti">KURSY DLA<br>KAŻDEGO <em>poziomu</em></h2>
+      </div>
+      <a href="https://szkolabarberska.pl/kursy/" target="_blank" class="btn-o">Wszystkie kursy i terminy</a>
+    </div>
+    <div class="kg rev">
+      <div class="kc">
+        <span class="klv">Dla początkujących</span>
+        <div class="kn">OD ZERA DO BARBERA</div>
+        <p class="kd">Miesięczny kurs dla osób bez żadnego doświadczenia. 46 żywych modeli, kompletny program od teorii po praktykę. Sprzęt zapewniony przez szkołę. Certyfikat po ukończeniu.</p>
+        <div class="kb"><div class="kp"><small>cena od</small>9 500 zł</div><div class="km">4 tygodnie<br>max 24 osoby</div></div>
+      </div>
+      <div class="kc">
+        <span class="klv">Dla zaawansowanych</span>
+        <div class="kn">BARBERSKI SET</div>
+        <p class="kd">5-dniowy intensywny kurs doszkalający. Skin fade od zera, side part, quiff, trymowanie brody i królewskie golenie brzytwą. 11 modeli na osobę.</p>
+        <div class="kb"><div class="kp"><small>cena od</small>2 900 zł</div><div class="km">5 dni<br>max 6 osób</div></div>
+      </div>
+      <div class="kc">
+        <span class="klv">Barber Pro</span>
+        <div class="kn">THE ITALIAN TOUCH</div>
+        <p class="kd">Zaawansowane techniki (point, slide, slicing cutting), fast fade, strefy i punkty odniesienia, konturowanie zarostu. Nauka fotografowania prac. 1 lub 2 dni.</p>
+        <div class="kb"><div class="kp"><small>od</small>1 200 zł</div><div class="km">1–2 dni<br>max 5 osób</div></div>
+      </div>
+      <div class="kc">
+        <span class="klv">Barber Pro</span>
+        <div class="kn">PIELĘGNACJA BRODY</div>
+        <p class="kd">Strzyżenie i trymowanie brody, konturowanie, repigmentacja, rytuały pielęgnacyjne. 3 modele na kursanta. Trener: Dmitry Nikolaichuk.</p>
+        <div class="kb"><div class="kp"><small>cena</small>1 200 zł</div><div class="km">1 dzień<br>max 5 osób</div></div>
+      </div>
+      <div class="kc">
+        <span class="klv">Barber Pro</span>
+        <div class="kn">LONG TRIM</div>
+        <p class="kd">Cięcie i stylizacja dłuższych fryzur męskich. Nowoczesne kształty coraz bardziej widoczne na polskich ulicach. Trener: Jurij Jarmaszewicz.</p>
+        <div class="kb"><div class="kp"><small>cena</small>2 000 zł</div><div class="km">dla doświadczonych</div></div>
+      </div>
+      <div class="kc">
+        <span class="klv">Barber Pro</span>
+        <div class="kn">KURSY INDYWIDUALNE</div>
+        <p class="kd">Program dopasowany w 100% do Twoich potrzeb i poziomu. Elastyczny termin, indywidualna uwaga trenera. Dokładnie te umiejętności, których potrzebujesz.</p>
+        <div class="kb"><div class="kp"><small>cena</small>Indywid.</div><div class="km">elastyczny<br>termin</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALERIA -->
+<section id="galeria" style="padding-left:0;padding-right:0">
+  <div class="gh rev">
+    <span class="stag">Galeria</span>
+    <h2 class="sti">AKADEMIA<br><em>w akcji</em></h2>
+  </div>
+  <div class="gscroll" id="gs">
+    <div class="gi"><img src="https://szkolabarberska.pl/wp-content/uploads/2024/06/Od-zera-do-Barbera-05-09-2023-053-scaled.jpg" alt="WSB kursy" loading="lazy"></div>
+    <div class="gi"><img src="https://szkolabarberska.pl/wp-content/uploads/2024/06/Od-zera-do-Barbera-05-09-2023-043-scaled.jpg" alt="Praca na modelu" loading="lazy"></div>
+    <div class="gi"><img src="https://szkolabarberska.pl/wp-content/uploads/2024/06/Od-zera-do-Barbera-05-09-2023-032-scaled.jpg" alt="Zajęcia" loading="lazy"></div>
+    <div class="gi"><img src="https://szkolabarberska.pl/wp-content/uploads/2024/06/Od-zera-do-Barbera-05-09-2023-021-scaled.jpg" alt="Trening" loading="lazy"></div>
+    <div class="gi"><img src="https://szkolabarberska.pl/wp-content/uploads/2024/06/Od-zera-do-Barbera-05-09-2023-046-1-scaled.jpg" alt="Kursanci WSB" loading="lazy"></div>
+    <div class="gi"><img src="https://szkolabarberska.pl/wp-content/uploads/2024/06/2024-03-15-19.05.21-1-scaled.webp" alt="Barbering" loading="lazy"></div>
+    <div class="gi"><img src="https://szkolabarberska.pl/wp-content/uploads/2024/06/IMG_5223-1-scaled.webp" alt="Stylizacja" loading="lazy"></div>
+    <div class="gi"><img src="https://szkolabarberska.pl/wp-content/uploads/2024/06/IMG_5190-1-scaled.webp" alt="Fade" loading="lazy"></div>
+  </div>
+</section>
+
+<!-- TRENERZY -->
+<section id="trenerzy">
+  <div class="si">
+    <div class="rev">
+      <span class="stag">Kadra trenerska</span>
+      <h2 class="sti">POZNAJ<br><em>trenerów</em></h2>
+    </div>
+    <div class="tg">
+      <div class="tc rev"><img src="https://szkolabarberska.pl/wp-content/uploads/2024/06/2PS02155-scaled-1.jpg" alt="Kamil Stysiał" loading="lazy"><div class="ti"><div class="tn">KAMIL STYSIAŁ</div><div class="tr">Italian Touch · Od zera</div></div></div>
+      <div class="tc rev"><img src="https://szkolabarberska.pl/wp-content/uploads/2024/06/Poprawka-8-crop-1-scaled-1.jpg" alt="Jurij Jarmaszewicz" loading="lazy"><div class="ti"><div class="tn">JURIJ JARMASZEWICZ</div><div class="tr">Long Trim · Barberski Set</div></div></div>
+      <div class="tc rev"><img src="https://szkolabarberska.pl/wp-content/uploads/2024/06/1PS08294-1-scaled-1.jpg" alt="Dmitry Nikolaichuk" loading="lazy"><div class="ti"><div class="tn">DMITRY NIKOLAICHUK</div><div class="tr">Brody · Od zera</div></div></div>
+      <div class="tc rev"><img src="https://szkolabarberska.pl/wp-content/uploads/2024/06/1PS08192-1-scaled-1.jpg" alt="Artur Łakatosz" loading="lazy"><div class="ti"><div class="tn">ARTUR ŁAKATOSZ</div><div class="tr">Od zera do barbera</div></div></div>
+    </div>
+    <div style="text-align:center;margin-top:2.5rem" class="rev">
+      <a href="https://szkolabarberska.pl/o-nas/" target="_blank" class="btn-o">Poznaj całą kadrę</a>
+    </div>
+  </div>
+</section>
+
+<!-- KONTAKT -->
+<section id="kontakt">
+  <div class="si">
+    <div class="ke rev">Kontakt i zapisy</div>
+    <h2 class="kt rev">ZOSTAŃ<br><em>barberem</em></h2>
+    <p class="ks rev">Skontaktuj się z nami lub odwiedź stronę, żeby wybrać termin i kurs.</p>
+    <div class="ctts rev">
+      <a href="tel:+48509834835" class="ctt"><small>telefon</small><span>509 834 835</span></a>
+      <a href="mailto:szkolenia@szkolabarberska.pl" class="ctt"><small>e-mail</small><span>szkolenia@szkolabarberska.pl</span></a>
+      <span class="ctt"><small>adres</small><span>ul. Arabska 7, Warszawa</span></span>
+    </div>
+    <div class="ctg rev">
+      <a href="https://szkolabarberska.pl" target="_blank" class="btn-w">Przejdź do szkolabarberska.pl</a>
+      <a href="https://szkolabarberska.pl/zapisy-zero/" target="_blank" class="btn-gw">Zapisz się na kurs</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="fl">© 2025 WARSZAWSKA SZKOŁA BARBERINGU · Arabska 7, Warszawa</div>
+  <div class="fr">
+    <a href="https://szkolabarberska.pl/kursy/" target="_blank">Kursy</a>
+    <a href="https://szkolabarberska.pl/o-nas/" target="_blank">O nas</a>
+    <a href="https://szkolabarberska.pl/kontakt/" target="_blank">Kontakt</a>
+    <a href="https://www.facebook.com/WarszawskaSzkolaBarberingu" target="_blank">Facebook</a>
+    <a href="https://www.instagram.com/warszawska_szkola_barberingu/" target="_blank">Instagram</a>
+  </div>
+</footer>
+
+<script>
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>nav.classList.toggle('sh',scrollY>40));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('up');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rev').forEach(el=>io.observe(el));
+const gs=document.getElementById('gs');
+let dn=false,sx,sl;
+gs.addEventListener('mousedown',e=>{dn=true;gs.style.cursor='grabbing';sx=e.pageX-gs.offsetLeft;sl=gs.scrollLeft});
+gs.addEventListener('mouseleave',()=>{dn=false;gs.style.cursor='grab'});
+gs.addEventListener('mouseup',()=>{dn=false;gs.style.cursor='grab'});
+gs.addEventListener('mousemove',e=>{if(!dn)return;e.preventDefault();gs.scrollLeft=sl-(e.pageX-gs.offsetLeft-sx)*1.4});
+</script>
+</body>
+</html>
